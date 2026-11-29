@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thermal Expansion of Solids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--lt:#C4B5FD;--a:#F59E0B;--b:#2563EB;--p:#6D28D9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0b0620;color:#fff;overflow:hidden;font-family:Inter,'Open Sans',system-ui,sans-serif}
+#v{height:100%;position:relative;overflow:hidden}
+#st{width:1280px;height:720px;position:absolute;left:50%;top:50%;margin:-360px 0 0 -640px;overflow:hidden;border-radius:6px}
+.s{position:absolute;inset:0;padding:44px 64px;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .5s,transform .5s,visibility .5s;overflow:hidden}
+.s.on{opacity:1;visibility:visible;transform:none}
+.s::before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;background:var(--p);filter:blur(100px);opacity:.4;right:-120px;top:-140px;animation:fl 9s ease-in-out infinite alternate;pointer-events:none}
+.s::after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:var(--b);filter:blur(100px);opacity:.25;left:-120px;bottom:-140px;animation:fl 11s ease-in-out infinite alternate-reverse;pointer-events:none}
+@keyframes fl{to{transform:translate(-90px,70px)}}
+.s>*{position:relative;z-index:1}
+.v{background:linear-gradient(135deg,#2E1065,#1a0b3d)}
+.c{background:#111827}
+.l{--lt:#4c1d95;background:linear-gradient(135deg,#f5f3ff,#C4B5FD);color:#2E1065}
+.l::before,.l::after{opacity:.18}
+h1{font:800 46px/1.08 'League Spartan',Montserrat,sans-serif;text-transform:uppercase;margin:10px 0 16px}
+h2{font:800 36px/1.1 'League Spartan',Montserrat,sans-serif;text-transform:uppercase;margin-bottom:8px}
+h2::after{content:"";display:block;width:90px;height:5px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,#6D28D9,#2563EB)}
+h3{font:800 26px 'League Spartan',sans-serif;margin-bottom:8px}
+.sub{font:600 28px 'League Spartan',sans-serif;color:var(--lt);margin-bottom:12px}
+small{display:block;font:700 14px 'League Spartan',sans-serif;letter-spacing:2px;color:var(--lt);margin:8px 0 4px}
+.am{color:var(--a)}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;height:calc(100% - 70px)}
+.eq{font:600 52px/1.2 'League Spartan',sans-serif;text-align:center;padding:14px 24px;border:2px solid var(--b);border-radius:16px;background:#6D28D93a;box-shadow:0 0 40px #6D28D966;margin:10px 0;animation:gw 3s ease-in-out infinite alternate}
+@keyframes gw{to{box-shadow:0 0 14px #6D28D933}}
+.l .eq{background:#fff;color:#2E1065}
+.eq.sm{font-size:34px;padding:8px 18px}
+sub{font-size:.6em}
+ul{list-style:none;padding:0}
+li{font-size:25px;line-height:1.35;padding:6px 0 6px 28px;position:relative}
+li::before{content:"";position:absolute;left:0;top:16px;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#6D28D9,#2563EB)}
+p{font-size:24px;line-height:1.4;margin-bottom:10px}
+.df{display:grid;grid-template-columns:86px 1fr;gap:10px;font-size:22px;padding:5px 0;border-bottom:1px solid #8b5cf644}
+.df b{font:800 30px 'League Spartan',sans-serif;color:var(--lt)}
+.ill svg{width:100%;height:auto;display:block}
+.cap{font-size:14px;opacity:.7;text-align:center;margin:0}
+.g{display:grid;gap:18px;grid-template-columns:repeat(var(--n,3),1fr)}
+.cd{padding:18px 20px;border-radius:18px;background:#ffffff14;border:1px solid #2563EB99;font-size:21px;line-height:1.35}
+.l .cd{background:#ffffffcc}
+.cd b{font:800 38px 'League Spartan',sans-serif;color:var(--lt);display:block}
+.q{border-left:5px solid var(--a);padding:10px 18px;background:#ffffff12;border-radius:0 12px 12px 0;font-size:23px;margin-top:12px}
+.bar{display:grid;grid-template-columns:150px 1fr 200px;gap:14px;align-items:center;font-size:21px;margin:10px 0}
+.bar i{display:block;height:26px;width:0;border-radius:13px;background:linear-gradient(90deg,#6D28D9,#2563EB);transition:width 1.3s .4s}
+.on .bar i{width:var(--w)}
+.wk{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;height:calc(100% - 70px);align-items:start;margin-top:6px}
+.pn{padding:16px 20px;border-radius:18px;background:#ffffff14;border:1px solid #2563EB99;font-size:21px;line-height:1.4}
+.pn p{font-size:21px}
+.st{padding:9px 16px;margin-bottom:9px;border-left:4px solid var(--b);background:#ffffff14;border-radius:0 12px 12px 0;font-size:22px;opacity:0;transform:translateX(-24px);transition:.5s}
+.st.sh{opacity:1;transform:none}
+.st small{margin:0 0 2px}
+.fa{border-color:var(--a);font:800 30px 'League Spartan',sans-serif}
+.r{opacity:0;transform:translateY(18px)}
+.on .r{animation:up .6s forwards;animation-delay:calc(var(--i)*.12s)}
+@keyframes up{to{opacity:1;transform:none}}
+svg text{font-family:'League Spartan',sans-serif}
+.k{fill:var(--lt)}.ks{stroke:var(--lt);fill:none}
+.sun{animation:gl 2s ease-in-out infinite alternate}
+@keyframes gl{to{filter:drop-shadow(0 0 16px #F59E0B)}}
+.ar{animation:pl 1.4s ease-in-out infinite alternate}
+@keyframes pl{to{transform:translateY(-6px);opacity:.6}}
+circle.pt{animation:vb ease-in-out infinite alternate}
+@keyframes vb{to{transform:translate(var(--d),calc(var(--d)*-1))}}
+.ex{transform-box:fill-box;transform-origin:0 50%;animation:ex 3s ease-in-out infinite alternate}
+@keyframes ex{from{transform:scaleX(.15)}}
+.cb{transform-box:fill-box;transform-origin:50% 100%;animation:cb 2.6s ease-in-out infinite alternate}
+@keyframes cb{from{transform:scale(.9)}}
+.hg{transform-box:fill-box;transform-origin:50% 100%;animation:hg 3.2s ease-in-out infinite alternate}
+@keyframes hg{from{transform:scaleY(.3)}}
+#pg{position:absolute;left:0;top:0;height:5px;background:linear-gradient(90deg,#6D28D9,#2563EB,#F59E0B);z-index:9;transition:width .4s}
+#nv{position:absolute;right:20px;bottom:14px;z-index:9;display:flex;gap:10px;align-items:center;background:#2E1065dd;border:1px solid #2563EB;border-radius:30px;padding:4px 10px;color:#fff;font-size:15px}
+#nv button{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;padding:0 8px;border-radius:50%}
+#nv button:focus-visible{outline:2px solid var(--a)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r,.st{opacity:1;transform:none}}
+html{color-scheme:dark}*{forced-color-adjust:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style></head><body>
+<div id="v"><div id="st"><div id="pg"></div><div id="sl"></div>
+<div id="nv"><button id="pb" aria-label="Previous">‹</button><span id="nm"></span><button id="nb" aria-label="Next">›</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s),m=s=>s.replace(/\b([LVT])f\b/g,'$1<sub>f</sub>');
+const E=(x,c='')=>`<div class="eq r ${c}">${x}</div>`,
+D=a=>`<div class="r">${a.map(([k,t])=>`<div class="df"><b>${k}</b><span>${t}</span></div>`).join('')}</div>`,
+U=a=>`<ul>${a.map(t=>`<li class="r">${t}</li>`).join('')}</ul>`,
+C2=(a,b)=>`<div class="cols"><div>${a}</div><div class="ill r">${b}</div></div>`,
+G=(a,n=3)=>`<div class="g" style="--n:${n}">${a.map(t=>`<div class="cd r">${t}</div>`).join('')}</div>`;
+const BR=`<svg viewBox="0 0 520 240"><circle class="sun" cx="450" cy="48" r="28" fill="#F59E0B"/><g class="k"><rect x="20" y="120" width="225" height="16" rx="3"/><rect x="275" y="120" width="225" height="16" rx="3"/><rect x="90" y="136" width="14" height="84"/><rect x="190" y="136" width="14" height="84"/><rect x="340" y="136" width="14" height="84"/><rect x="430" y="136" width="14" height="84"/></g><g class="ar" stroke="#F59E0B" stroke-width="5" fill="none"><path d="M190 100H236M236 100l-12-10M236 100l-12 10"/><path d="M330 100H284M284 100l12-10M284 100l12 10"/></g><text x="260" y="168" text-anchor="middle" font-size="17" class="k">expansion joint</text></svg>`;
+const RD=`<svg viewBox="0 0 520 180"><rect x="20" y="30" width="340" height="36" rx="4" fill="#6D28D9"/><rect class="ex" x="360" y="30" width="110" height="36" rx="4" fill="#F59E0B"/><path class="ks" d="M20 90H360M360 90H470M20 140H470"/><text x="190" y="122" class="k" text-anchor="middle" font-size="24">L₀</text><text x="415" y="122" fill="#F59E0B" text-anchor="middle" font-size="24">ΔL</text><text x="245" y="172" class="k" text-anchor="middle" font-size="24">Lf</text></svg><p class="cap">Exaggerated for clarity</p>`;
+const CB=(s,f,o,c='')=>`<g class="${c}" transform="translate(${o} ${220-220*s}) scale(${s})"><polygon points="60,100 180,100 180,220 60,220" fill="${f}"/><polygon points="60,100 100,60 220,60 180,100" class="k"/><polygon points="180,100 220,60 220,180 180,220" fill="#2563EB"/></g>`;
+const CS=(a,b)=>`<svg viewBox="0 0 520 280">${CB(.7,'#6D28D9',0)}<path d="M200 170H262M262 170l-12-10M262 170l-12 10" stroke="#F59E0B" stroke-width="5" fill="none" class="ar"/><g class="cb">${CB(1,'#6D28D9',250)}</g><text x="90" y="262" class="k" text-anchor="middle" font-size="22">${a}</text><text x="400" y="262" fill="#F59E0B" text-anchor="middle" font-size="22">${b}</text></svg>`;
+const CU=`<svg viewBox="0 0 520 280"><g class="cb">${CB(1,'#6D28D9',130)}</g></svg>`;
+const XYZ=`<svg viewBox="0 0 520 290"><g class="cb">${CB(1,'#6D28D9',130)}</g><g stroke="#F59E0B" stroke-width="5" fill="none"><path d="M190 250H330M330 250l-12-9M330 250l-12 9"/><path d="M150 215V90M150 90l-9 12M150 90l9 12"/><path d="M360 120l50-45M410 75l-14 2M410 75l-3 13"/></g><g fill="#F59E0B" font-size="26"><text x="250" y="282">x</text><text x="120" y="150">y</text><text x="420" y="70">z</text></g></svg>`;
+const P=h=>{let s='';for(let r=0;r<3;r++)for(let c=0;c<4;c++){const g=h?64:50;s+=`<circle class="pt" cx="${40+c*g}" cy="${40+r*g}" r="14" fill="${h?'#F59E0B':'#2563EB'}" style="--d:${h?7:2}px;animation-duration:${h?.25+.04*c:.9}s"/>`}return`<svg viewBox="0 0 270 210">${s}</svg>`};
+const TH=`<svg viewBox="0 0 260 290"><rect x="105" y="20" width="40" height="200" rx="20" fill="none" stroke="#C4B5FD" stroke-width="4"/><circle cx="125" cy="245" r="32" fill="#F59E0B"/><rect class="hg" x="115" y="40" width="20" height="200" rx="10" fill="#F59E0B"/><text x="165" y="52" fill="#F59E0B" font-size="26">85°C</text><text x="165" y="222" class="k" font-size="26">25°C</text></svg>`;
+const W=(p,g,f,st,a,n)=>`<div class="wk"><div class="pn r"><small>PROBLEM</small>${p}<small>GIVEN</small>${g}<small>FIND</small><b class="am">${f}</b></div><div>${st.map(x=>`<div class="st">${x}</div>`).join('')}<div class="st fa am">${a}</div><div class="st"><small>INTERPRETATION</small>${n}</div></div></div>`;
+const sp=(t,x)=>`<small>${t}</small>${x}`;
+const S=[
+{c:'v',b:`<div class="cols"><div><small class="r am">GRADE 12 – GENERAL PHYSICS 1</small><h1 class="r">Calculating Length and Volume Changes of Solids Due to Temperature Changes</h1><p class="sub r">Thermal Expansion of Solids</p></div><div class="ill r">${BR}</div></div>`},
+{c:'c',h:'Can temperature change the size of solid objects?',b:C2(U(['Bridges and metal structures face changing temperatures','Heated: most solids expand. Cooled: most contract','Small changes add up in large structures','Engineers must account for thermal expansion'])+`<div class="q r">How can we mathematically determine how much a solid expands or contracts when its temperature changes?</div>`,BR)},
+{c:'l',h:'Learning objectives',b:G([['⚛','Explain thermal expansion of solids'],['↔','Describe why solids expand when heated and contract when cooled'],['≠','Differentiate linear from volume expansion'],['α','Identify formulas, variables, and units'],['Δ','Calculate changes in length and volume'],['⌂','Explain its importance in everyday life']].map(([i,t])=>`<b>${i}</b>${t}`))},
+{c:'v',h:'What is thermal expansion?',b:C2(`<p class="r">Thermal expansion is the change in the dimensions of a material due to a change in temperature.</p>`+U(['Length: linear expansion','Surface area: area expansion','Volume: volume expansion','It changes dimensions, not mass'])+`<p class="r">Most solids expand when heated and contract when cooled.</p>`,CS('Before heating','After heating'))},
+{c:'c',h:'Why do solids expand when heated?',b:`<div class="cols"><div>${U(['Particles vibrate about equilibrium positions','Heating raises average vibrational energy','Interatomic forces are asymmetric, so average separation grows','Cooling reduces vibration and spacing'])}<div class="q r">Higher temperature means greater average particle spacing, which means expansion.</div></div><div class="g r" style="--n:2"><div><p class="cap">Lower temperature</p>${P(0)}</div><div><p class="cap">Higher temperature</p>${P(1)}</div></div></div>`},
+{c:'v',h:'Two types of thermal expansion',b:`<div class="g" style="--n:2"><div class="cd r"><h3>Linear expansion</h3>Change in one dimension, such as length.${E('ΔL = α × L₀ × ΔT','sm')}<div class="ill">${RD}</div></div><div class="cd r"><h3>Volume expansion</h3>Change in overall three-dimensional volume.${E('ΔV = β × V₀ × ΔT','sm')}<div class="ill">${CU}</div></div></div>`},
+{c:'l',h:'Linear thermal expansion',b:C2(`<p class="r">Linear expansion is the change in length of a solid due to temperature variation.</p>${E('ΔL = α × L₀ × ΔT')}${E('ΔL = Lf − L₀','sm')}`+D([['ΔL','Change in length (m)'],['α','Coefficient of linear expansion (°C⁻¹ or K⁻¹)'],['L₀','Original length (m)'],['ΔT','Temperature change (°C or K)'],['Lf','Final length (m)']]),RD)},
+{c:'v',h:'Coefficient of linear expansion',b:`<p class="r">How much length changes per unit of original length for each degree of temperature change.</p>${E('α = ΔL ÷ (L₀ × ΔT)','sm')}${[['Aluminum',23],['Brass',19],['Copper',17],['Steel / Iron',12],['Glass (≈, varies)',9]].map(([n,v])=>`<div class="bar r"><span>${n}</span><i style="--w:${v/23*100}%"></i><b>${v} × 10⁻⁶ °C⁻¹</b></div>`).join('')}<p class="cap r">Approximate values; they vary with composition and temperature.</p>`},
+{c:'c',h:'Temperature change',b:C2(E('ΔT = Tf − T₀')+D([['Tf','Final temperature'],['T₀','Initial temperature'],['ΔT','Temperature change']])+`<div class="q r">Heating: 85 − 25 = <b class="am">60°C</b><br>Cooling: 25 − 85 = <b>−60°C</b> (negative means contraction)</div><p class="cap r">Celsius and Kelvin differences have the same size.</p>`,TH)},
+{c:'l',h:'Final length of an expanding solid',b:C2(E('ΔL = α × L₀ × ΔT','sm')+E('Lf = L₀ + ΔL','sm')+E('Lf = L₀ × (1 + α × ΔT)','sm')+`<p class="r">Use the first to find the change, the second when ΔL is known, the third to go straight to the final length.</p>`,RD)},
+{c:'v',h:'Volume thermal expansion',b:C2(E('ΔV = β × V₀ × ΔT')+E('ΔV = Vf − V₀','sm')+D([['ΔV','Change in volume (m³)'],['β','Coefficient of volume expansion (°C⁻¹ or K⁻¹)'],['V₀','Original volume (m³)'],['ΔT','Temperature change (°C or K)'],['Vf','Final volume (m³)']]),CS('V₀','Vf'))},
+{c:'c',h:'Coefficient of volume expansion',b:C2(`<p class="r">For isotropic solids and small expansions, β is about three times α.</p>${E('β ≈ 3α')}${E('ΔV ≈ 3α × V₀ × ΔT','sm')}${U(['Length, width and height each expand','Three dimensions give about three times the linear effect'])}`,XYZ)},
+{c:'l',h:'Final volume of a solid',b:C2(E('ΔV = β × V₀ × ΔT','sm')+E('Vf = V₀ + ΔV','sm')+E('Vf = V₀ × (1 + β × ΔT)','sm')+`<p class="r">Find ΔV first, then add it; or use the combined formula for the final volume directly.</p>`,CS('V₀','Vf'))},
+{c:'v',h:'Worked example 1: change in length',b:W('A steel rod is 12 m long at 20°C and heated to 70°C. For steel, α = 12 × 10⁻⁶ °C⁻¹.','L₀ = 12 m<br>T₀ = 20°C, Tf = 70°C<br>α = 12 × 10⁻⁶ °C⁻¹','ΔL',[sp('STEP 1 · TEMPERATURE CHANGE','ΔT = 70 − 20 = 50°C'),sp('STEP 2 · FORMULA','ΔL = α × L₀ × ΔT'),sp('STEP 3 · SUBSTITUTE','ΔL = (12 × 10⁻⁶) × 12 × 50'),sp('STEP 4 · CALCULATE','ΔL = 0.0072 m = 7.2 mm')],'FINAL ANSWER: ΔL = 7.2 mm','The steel rod expands by 7.2 millimeters.')},
+{c:'c',h:'Worked example 2: final length',b:W('A copper wire is 5 m long at 25°C and heated to 100°C. α = 17 × 10⁻⁶ °C⁻¹.','L₀ = 5 m<br>T₀ = 25°C, Tf = 100°C<br>α = 17 × 10⁻⁶ °C⁻¹','Lf',[sp('STEP 1 · TEMPERATURE CHANGE','ΔT = 100 − 25 = 75°C'),sp('STEP 2 · CHANGE IN LENGTH','ΔL = (17 × 10⁻⁶) × 5 × 75 = 0.006375 m'),sp('STEP 3 · FORMULA','Lf = L₀ + ΔL'),sp('STEP 4 · SUBSTITUTE','Lf = 5 + 0.006375')],'FINAL ANSWER: Lf = 5.006375 m','The wire’s final length is 5.006375 m under the assumed conditions.')},
+{c:'v',h:'Worked example 3: change in volume',b:W('A metal block has V₀ = 0.020 m³ at 30°C and is heated to 80°C. β = 36 × 10⁻⁶ °C⁻¹.','V₀ = 0.020 m³<br>T₀ = 30°C, Tf = 80°C<br>β = 36 × 10⁻⁶ °C⁻¹','ΔV',[sp('STEP 1 · TEMPERATURE CHANGE','ΔT = 80 − 30 = 50°C'),sp('STEP 2 · FORMULA','ΔV = β × V₀ × ΔT'),sp('STEP 3 · SUBSTITUTE','ΔV = (36 × 10⁻⁶) × 0.020 × 50'),sp('STEP 4 · CALCULATE','ΔV = 0.000036 m³')],'FINAL ANSWER: ΔV = 3.6 × 10⁻⁵ m³','The block’s volume increases by 0.000036 m³.')},
+{c:'c',h:'Worked example 4: final volume',b:W('A solid has V₀ = 0.50 m³. Its temperature rises by 100°C. β = 24 × 10⁻⁶ °C⁻¹.','V₀ = 0.50 m³<br>ΔT = 100°C<br>β = 24 × 10⁻⁶ °C⁻¹','Vf',[sp('STEP 1 · FORMULA','ΔV = β × V₀ × ΔT'),sp('STEP 2 · CHANGE IN VOLUME','ΔV = (24 × 10⁻⁶) × 0.50 × 100 = 0.0012 m³'),sp('STEP 3 · FINAL VOLUME','Vf = V₀ + ΔV = 0.50 + 0.0012')],'FINAL ANSWER: Vf = 0.5012 m³','The final volume of the solid is 0.5012 m³.')},
+{c:'l',h:'The 6-step method',b:G([['1','Identify the given: known quantities and units'],['2','Calculate ΔT: final minus initial temperature'],['3','Identify the unknown: ΔL, Lf, ΔV or Vf'],['4','Select the formula that matches the unknown'],['5','Substitute and solve carefully'],['6','Interpret: say what the number means']].map(([i,t])=>`<b>${i}</b>${t}`))},
+{c:'c',h:'Why does thermal expansion matter?',b:`<div class="g" style="--n:4">${[['Railway tracks','<path d="M5 45h55M75 45h60" stroke="#C4B5FD" stroke-width="8"/><rect x="60" y="38" width="15" height="14" fill="#F59E0B"/>','Track design leaves room for expansion.'],['Bridge joints','<path d="M5 40h58M77 40h58" stroke="#C4B5FD" stroke-width="12"/><path d="M60 20l-12 8M80 20l12 8" stroke="#F59E0B" stroke-width="4"/>','Joints let structures move with temperature.'],['Bimetallic strips','<path d="M10 58Q70 58 125 22" stroke="#6D28D9" stroke-width="9" fill="none"/><path d="M10 67Q70 67 125 31" stroke="#F59E0B" stroke-width="9" fill="none"/>','Different expansion rates bend the strip.'],['Pipelines','<path d="M5 60H40V20H100V60H135" stroke="#2563EB" stroke-width="9" fill="none"/>','Supports and loops absorb expansion.']].map(([t,s,d])=>`<div class="cd r"><svg viewBox="0 0 140 80">${s}</svg><h3>${t}</h3>${d}</div>`).join('')}</div>`},
+{c:'v',h:'What students should not misunderstand',b:G([['Expands because mass increases','Dimensions change, not mass'],['All materials expand equally','Each material has its own coefficient'],['ΔL is the final length','ΔL is the change; Lf is the final length'],['Negative ΔT can’t be used','It describes contraction'],['Volume and linear expansion are identical','One dimension versus three'],['Celsius can’t be used','Celsius differences work directly']].map(([a,b])=>`<small>✗ MISCONCEPTION</small>${a}<small class="am">✓ CORRECT</small><b style="font-size:21px;color:#fff">${b}</b>`))},
+{c:'c',h:'Test your understanding',b:G([['1','Aluminum rod, 8 m at 30°C, heated to 90°C. α = 23 × 10⁻⁶ °C⁻¹. Find ΔL.'],['2','Steel wire, 10 m at 20°C, heated to 120°C. α = 12 × 10⁻⁶ °C⁻¹. Find Lf.'],['3','Metal block, V₀ = 0.040 m³, temperature rises 75°C. β = 36 × 10⁻⁶ °C⁻¹. Find ΔV.'],['4','Solid, V₀ = 0.25 m³ at 15°C, heated to 65°C. β = 30 × 10⁻⁶ °C⁻¹. Find Vf.']].map(([i,t])=>`<b>Problem ${i}</b>${t}`),2)+`<p class="q r">Pause and solve each one before you advance to the answer key.</p>`},
+{c:'v',h:'Solutions to the practice problems',b:`<div class="g" style="--n:2">${[['Problem 1','ΔT = 90 − 30 = 60°C<br>ΔL = (23 × 10⁻⁶) × 8 × 60<br><b class="am">ΔL = 0.01104 m = 11.04 mm</b>'],['Problem 2','ΔT = 100°C<br>ΔL = (12 × 10⁻⁶) × 10 × 100 = 0.012 m<br><b class="am">Lf = 10 + 0.012 = 10.012 m</b>'],['Problem 3','ΔT = 75°C<br>ΔV = (36 × 10⁻⁶) × 0.040 × 75<br><b class="am">ΔV = 0.000108 m³</b>'],['Problem 4','ΔT = 65 − 15 = 50°C<br>ΔV = (30 × 10⁻⁶) × 0.25 × 50 = 0.000375 m³<br><b class="am">Vf = 0.25 + 0.000375 = 0.250375 m³</b>']].map(([t,s])=>`<div class="cd st"><h3>${t}</h3>${s}</div>`).join('')}</div>`},
+{c:'l',h:'The essential equations',b:G([['Linear expansion','ΔL = α × L₀ × ΔT<br>Lf = L₀ + ΔL<br>Lf = L₀ × (1 + α × ΔT)'],['Volume expansion','ΔV = β × V₀ × ΔT<br>Vf = V₀ + ΔV<br>Vf = V₀ × (1 + β × ΔT)'],['Coefficient relationship','β ≈ 3α<br>(isotropic solids, small expansions)'],['Temperature change','ΔT = Tf − T₀']].map(([t,s])=>`<h3>${t}</h3><span style="font:600 27px/1.6 'League Spartan',sans-serif">${s}</span>`),2)},
+{c:'v',h:'Understanding how solids respond to temperature',b:C2(`<p class="r">As temperature rises, most solids expand because the average spacing between their particles grows. Linear and volume equations let us calculate these changes for engineering, construction and everyday life.</p><div class="q r">“Physics allows us to understand, calculate, and anticipate how the materials around us respond to the world.”</div>`,BR)}
+];
+const sl=$('#sl');
+S.forEach((s,i)=>{const e=document.createElement('section');e.className='s '+s.c;e.innerHTML=m((s.h?`<h2>${s.h}</h2>`:'')+s.b);e.querySelectorAll('.r').forEach((x,j)=>x.style.setProperty('--i',j));sl.append(e)});
+const A=[...sl.children];let cur=0;
+function show(n,back){cur=Math.max(0,Math.min(A.length-1,n));A.forEach((e,i)=>e.classList.toggle('on',i===cur));A[cur].querySelectorAll('.st').forEach(x=>x.classList.toggle('sh',!!back));$('#pg').style.width=(cur+1)/A.length*100+'%';$('#nm').textContent=(cur+1)+' / '+A.length;try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+function nx(){const h=A[cur].querySelector('.st:not(.sh)');h?h.classList.add('sh'):show(cur+1)}
+const pv=()=>show(cur-1,1);
+$('#nb').onclick=nx;$('#pb').onclick=pv;
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();nx()}else if(['ArrowLeft','PageUp'].includes(e.key))pv();else if(e.key==='Home')show(0);else if(e.key==='End')show(A.length-1,1);else if(e.key==='f')document.documentElement.requestFullscreen?.()});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(d<-50)nx();else if(d>50)pv()},{passive:true});
+const hn=()=>{const x=/^#s(\d+)$/.exec(location.hash);return x?+x[1]-1:0};
+addEventListener('hashchange',()=>show(hn()));
+const fit=()=>{const w=$('#v');$('#st').style.transform='scale('+Math.min(w.clientWidth/1280,w.clientHeight/720)+')'};
+addEventListener('resize',fit);fit();show(hn());
+</script></body></html>
